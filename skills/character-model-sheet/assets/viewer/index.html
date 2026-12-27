@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Character Model Sheet</title><style>/*STYLE*/</style>
+<header><button id="nav">☰</button><strong>Model Sheet</strong><select id="cast" aria-label="Character"></select><span id="stats"></span><button id="info">Details</button></header>
+<main>
+<nav><label><input type="checkbox" id="all"> Include history &amp; flags</label><div id="list"></div></nav>
+<section id="stage">
+<div class="bar"><button id="prev" title="Previous">◀</button><span id="angle"></span><button id="next">▶</button><button id="reset">Fit</button><button id="full">Full screen</button></div>
+<div id="screen"><div id="frame"><img id="primary" alt="" draggable="false"><div id="marks"></div></div><img id="secondary" alt="Comparison" draggable="false" hidden></div>
+<div class="bar"><select id="compare" aria-label="Comparison mode"><option>Single</option><option>Side by side</option><option>Slider</option></select><select id="other" aria-label="Compare with"></select>
+<input type="range" id="cut" aria-label="Split" hidden></div>
+</section>
+<aside><small id="badge"></small><h2 id="title"></h2><p id="description"></p><div id="notes"></div><div id="review"></div></aside>
+</main><script>const projects=/*DATA*/;
+/*APP*/</script></html>
