@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Model Sheet"
+  short_description: "Prepare and review character modeling references"
+  default_prompt: "Use $character-model-sheet to inspect my approved character art and plan a modeling reference set."
