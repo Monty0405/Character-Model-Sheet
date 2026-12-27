@@ -2,9 +2,11 @@
 
 [繁體中文](README.zh-TW.md) · [Roadmap](docs/roadmap.md) · [MIT](LICENSE)
 
-A planned Codex skill for turning an approved character design into a reference set for 3D modeling. Start with a front illustration or turnaround. Trace each garment, hair layer and attachment back to a design decision, then review the results in an offline viewer.
+A Codex skill for turning an approved character design into a reference set for 3D modeling. Start with a front illustration or turnaround. Trace each garment, hair layer and attachment back to a design decision, then review the results in an offline viewer.
 
-**Phase 0 — specification only.** The skill, generator integration and viewer are pending implementation. There is no installation step yet.
+**v0.4.0 development snapshot** · [Setup and example](docs/quickstart.md) · [Skill instructions](skills/character-model-sheet/SKILL.md)
+
+Available now: project ledger, asset versions, offline rotation, comparisons, annotations and JSON review import. Drawing requires a host image tool. Modeling exports and legacy migration remain planned.
 
 ## A typical project
 

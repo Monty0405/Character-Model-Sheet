@@ -14,4 +14,8 @@ h2{line-height:1.25}small,h4{color:#96bcff}h4{margin:18px 0 6px}p{white-space:pr
 #screen.pair #frame{right:50%;width:50%}#screen.pair #secondary{left:50%;width:50%}
 #angle{color:#a8c9ff;font-variant-numeric:tabular-nums}
 textarea{width:100%;resize:vertical}#review>*{margin:4px 2px}
+#marks,#marks span{position:absolute;pointer-events:none}
+#marks span{border:2px solid #f25932;background:#ffac4438;box-shadow:0 0 1px white}
+#marks .point{width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:#ff773c}
+#msg{color:#efbf79}
 @media(max-width:760px){main{display:block;height:auto}aside,nav{width:100%}nav{max-height:21vh}#stage{height:70vh}}

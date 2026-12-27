@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 from contextlib import contextmanager
 import json
-import math
+
 import os
 from pathlib import Path
 import re
@@ -119,6 +119,9 @@ def metadata(m):
 
 def add(root, d, key, args, origin):
     require(valid_id(key), "Invalid ID")
+    if origin == "source":
+        require(not any(a["id"] == key for a in d["assets"]) and key not in d["pending"].values(),
+                "Source ID must be unique")
     raw = read(args.meta)
     m = metadata(raw)
     file = Path(args.image)
@@ -216,6 +219,7 @@ def run(root, args):
     elif cmd == "register":
         result = add(root, d, args.id, args, "source")
     elif cmd == "begin":
+        require(not any(x.get("state") == "unresolved" for x in d["decisions"]), "Unresolved decisions")
         require(d["phase"] == "planning" and d["requirements"] and active(d)
                 and d["mode"] != "review", "Need source, plan and production mode")
         d["phase"] = "drafts" if args.drafts else "production"
@@ -246,6 +250,7 @@ def run(root, args):
         require(d["phase"] == "production" and not d["pending"], "Finish pending calls first")
         d["phase"] = "review"
     elif cmd == "resume":
+        require(not any(x.get("state") == "unresolved" for x in d["decisions"]), "Unresolved decisions")
         require(d["phase"] == "review" and set(args.items) <= set(d["requirements"]), "Invalid selection")
         d.update(phase="production", round=d["round"] + 1, mode=args.mode, selected=args.items)
     elif cmd == "extend":
@@ -255,6 +260,7 @@ def run(root, args):
         from viewer import build
         return build(root, d, args.others)
     elif cmd == "import-review":
+        require(not d["pending"], "Reconcile pending images first")
         from feedback import apply
         apply(d, read(args.file))
     archive(root, d)

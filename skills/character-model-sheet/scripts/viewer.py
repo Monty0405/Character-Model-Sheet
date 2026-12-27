@@ -23,7 +23,7 @@ def render(data):
     def asset(name):
         return (TEMPLATE/name).read_text(encoding="utf8")
     page = asset("index.html").replace("/*STYLE*/", asset("style.css"))
-    page = page.replace("/*APP*/", asset("app.js"))
+    page = page.replace("/*APP*/", asset("app.js") + "\n" + asset("review.js"))
     return page.replace("/*DATA*/", json.dumps(data, ensure_ascii=True).replace("<", "\\u003c"))
 
 

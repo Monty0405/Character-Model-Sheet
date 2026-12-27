@@ -37,6 +37,8 @@ function refresh(){
     b.onclick=()=>select(a);
   }
   select(shown[0]);
+  const flagged=items.filter(a=>a.current&&a.flag).length;
+  if(flagged)note('list','p',flagged+' flagged · include history to inspect');
 }
 function select(a){
   current=a;
@@ -52,7 +54,9 @@ function select(a){
   $('primary').src=a.url;$('primary').alt=a.title;
   const same=items.find(b=>b!==a&&b.id===a.id);
   $('other').value=items.indexOf(same||items.find(b=>b!==a)||a);
-  text('angle',a.angle==null?'Detail':a.angle+'° · '+sequence.length+' views');
+  const expected=['head','body'].includes(a.category)&&a.angle!=null&&sequence.length>1;
+  const missing=expected?[0,45,90,135,180,225,270,315].filter(v=>!sequence.some(b=>b.angle===v)):[];
+  text('angle',a.angle==null?'Detail':a.angle+'° · '+sequence.length+' views'+(missing.length?' · Missing '+missing.join(', '):''));
   text('badge',a.grade+' / '+key(a)+(a.current?'':' · History'));
   text('title',a.title);text('description',a.description);
   for(const name of ['notes','physics','sources','related']){
@@ -119,4 +123,4 @@ screenBox.onpointerup=e=>{
   if(zoom===1&&Math.abs(delta)>35)step(delta<0?1:-1);
 };
 projects.forEach((p,i)=>option('cast',p.character,i));
-chooseProject();
+
